@@ -5,28 +5,27 @@ export default defineConfig({
   fullyParallel: true,
   reporter: 'html',
   use: {
-    baseURL: 'https://testyard.onrender.com',
+    baseURL: 'https://www.saucedemo.com',
     trace: 'on-first-retry',
   },
 
   projects: [
     {
       name: 'chromium',
+      testMatch: ['**/frontend/**/*.spec.ts', '**/frontend/**/*.test.ts'],
       use: { ...devices['Desktop Chrome'] },
     },
 
     {
       name: 'firefox',
+      testMatch: ['**/frontend/**/*.spec.ts', '**/frontend/**/*.test.ts'],
       use: { ...devices['Desktop Firefox'] },
     },
 
     {
       name: 'webkit',
+      testMatch: ['**/frontend/**/*.spec.ts', '**/frontend/**/*.test.ts'],
       use: { ...devices['Desktop Safari'] },
-    },
-    {
-      name: 'frontend',
-      testMatch: '**/frontend/**/*.spec.ts'
     },
     {
       name: 'backend',
@@ -34,7 +33,7 @@ export default defineConfig({
       use: {
         baseURL: 'https://testyard.onrender.com',
         extraHTTPHeaders: {
-          'X-Sandbox': 'playwright-automation-tests',
+          'X-Sandbox': 'uzex42yg4',
         },
       },
     },
