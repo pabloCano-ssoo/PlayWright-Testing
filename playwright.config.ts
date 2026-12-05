@@ -1,7 +1,8 @@
-
 import { defineConfig, devices } from '@playwright/test';
 
 const BASE_URL = 'https://testyard.onrender.com';
+const FRONTEND_BASE_URL = 'https://www.saucedemo.com';
+const FRONTEND_TESTS = ['**/frontend/**/*.spec.ts', '**/frontend/**/*.test.ts'];
 
 export default defineConfig({
     testDir: './tests',
@@ -18,30 +19,30 @@ export default defineConfig({
         screenshot: 'only-on-failure',
     },
     projects: [
-        // FRONTEND
         {
             name: 'frontend-chromium',
-            testMatch: '**/frontend/**/*.spec.ts',
+            testMatch: FRONTEND_TESTS,
             use: {
                 ...devices['Desktop Chrome'],
+                baseURL: FRONTEND_BASE_URL,
             },
         },
         {
             name: 'frontend-firefox',
-            testMatch: '**/frontend/**/*.spec.ts',
+            testMatch: FRONTEND_TESTS,
             use: {
                 ...devices['Desktop Firefox'],
+                baseURL: FRONTEND_BASE_URL,
             },
         },
         {
             name: 'frontend-webkit',
-            testMatch: '**/frontend/**/*.spec.ts',
+            testMatch: FRONTEND_TESTS,
             use: {
                 ...devices['Desktop Safari'],
+                baseURL: FRONTEND_BASE_URL,
             },
         },
-
-        // BACKEND
         {
             name: 'backend',
             testMatch: '**/backend/**/*.spec.ts',
@@ -49,12 +50,10 @@ export default defineConfig({
             use: {
                 baseURL: BASE_URL,
                 extraHTTPHeaders: {
-                    'X-Sandbox': 'playwright-automation-tests',
+                    'X-Sandbox': 'uzex42yg4',
                 },
             },
         },
-
-        // INTEGRATION
         {
             name: 'integration',
             testMatch: '**/integration/**/*.spec.ts',
